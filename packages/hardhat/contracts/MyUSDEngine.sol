@@ -84,7 +84,17 @@ contract MyUSDEngine is Ownable {
     }
 
     // Checkpoint 3: Interest Calculation System
-    function _getCurrentExchangeRate() internal view returns (uint256) {}
+    function _getCurrentExchangeRate() internal view returns (uint256) {
+        if (totalDebtShares == 0) return debtExchangeRate;
+
+        uint256 timeElapsed = block.timestamp - lastUpdateTime;
+        if(timeElapsed == 0 || borrowRate == 0) return debtExchangeRate;
+
+        uint256 totalDebtValue = (totalDebtShares * debtExchangeRate) / PRECISION;
+        uint256 interest = (totalDebtValue * borrowRate * timeElapsed) / (SECONDS_PER_YEAR * 10000);
+
+        return debtExchangeRate + (interest * PRECISION) / totalDebtShares;
+    }
 
     function _accrueInterest() internal {}
 
