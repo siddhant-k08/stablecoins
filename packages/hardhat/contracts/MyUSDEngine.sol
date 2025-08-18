@@ -78,7 +78,10 @@ contract MyUSDEngine is Ownable {
         emit CollateralAdded(msg.sender, msg.value, i_oracle.getETHMyUSDPrice());
     }
 
-    function calculateCollateralValue(address user) public view returns (uint256) {}
+    function calculateCollateralValue(address user) public view returns (uint256) {
+        uint256 collateralAmount = s_userCollateral[user];
+        return (collateralAmount * i_oracle.getETHMyUSDPrice()) / PRECISION;
+    }
 
     // Checkpoint 3: Interest Calculation System
     function _getCurrentExchangeRate() internal view returns (uint256) {}
