@@ -178,7 +178,21 @@ contract MyUSDEngine is Ownable {
         emit DebtSharesBurned(msg.sender, amount, amountInShares);
     }
 
-    function withdrawCollateral(uint256 amount) external {}
+    function withdrawCollateral(uint256 amount) external {
+        if (amount == 0) revert Engine__InvalidAmount();
+        if (s_userCollateral[msg.sender] < amount) revert Engine__InsufficientCollateral();
+
+        uint256 newCollateral = s_userCollateral[msg.sender] - amount;
+        s_userCollateral[msg.sender] = newCollateral;
+
+        if(s_userDebtShares[msg.sender] > 0){
+            _validatePosition(msg.sender);
+        }
+
+        payable(msg.sender).transfer(amount);
+
+        emit CollateralWithdrawn(msg.sender, amount, i_oracle.getETHMyUSDPrice());
+    }
 
     // Checkpoint 7: Liquidation - Enforcing System Stability
     function isLiquidatable(address user) public view returns (bool) {}
