@@ -96,7 +96,15 @@ contract MyUSDEngine is Ownable {
         return debtExchangeRate + (interest * PRECISION) / totalDebtShares;
     }
 
-    function _accrueInterest() internal {}
+    function _accrueInterest() internal {
+        if(totalDebtShares == 0){
+            lastUpdateTime = block.timestamp;
+            return;
+        }
+
+        debtExchangeRate = _getCurrentExchangeRate();
+        lastUpdateTime = block.timestamp;
+    }
 
     function _getMyUSDToShares(uint256 amount) internal view returns (uint256) {}
 
