@@ -118,7 +118,13 @@ contract MyUSDEngine is Ownable {
         return (s_userDebtShares[user] * currentExchangeRate) / PRECISION;
     }
 
-    function calculatePositionRatio(address user) public view returns (uint256) {}
+    function calculatePositionRatio(address user) public view returns (uint256) {
+        uint256 debtValue = getCurrentDebtValue(user);
+        if(debtValue == 0) return type(uint256).max;
+
+        uint256 collateralValue = calculateCollateralValue(user);
+        return (collateralValue * PRECISION) / debtValue;
+    }
 
     function _validatePosition(address user) internal view {}
 
