@@ -70,7 +70,13 @@ contract MyUSDEngine is Ownable {
     }
 
     // Checkpoint 2: Depositing Collateral & Understanding Value
-    function addCollateral() public payable {}
+    function addCollateral() public payable {
+        if (msg.value == 0) revert Engine__InvalidAmount();
+
+        s_userCollateral[msg.sender] += msg.value;
+
+        emit CollateralAdded(msg.sender, msg.value, i_oracle.getETHMyUSDPrice());
+    }
 
     function calculateCollateralValue(address user) public view returns (uint256) {}
 
