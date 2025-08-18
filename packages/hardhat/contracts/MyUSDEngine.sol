@@ -154,7 +154,29 @@ contract MyUSDEngine is Ownable {
     }
 
     // Checkpoint 6: Repaying Debt & Withdrawing Collateral
-    function repayUpTo(uint256 amount) public {}
+    function repayUpTo(uint256 amount) public {
+        uint256 amountInShares = _getMyUSDToShares(amount);
+
+        if(amountInShares > s_userDebtShares[msg.sender]){
+            amountInShares = s_userDebtShares[msg.sender];
+            amount = getCurrentDebtValue(msg.sender);
+        }
+
+        if(amount == 0 || i_myUSD.balanceOf(msg.sender) < amount){
+            revert MyUSD__InsufficientBalance();
+        }
+
+        if(i_myUSD.allowance(msg.sender, address(this)) < amount){
+            revert MyUSD__InsufficientAllowance();
+        }
+
+        s_userDebtShares[msg.sender] -= amountInShares;
+        totalDebtShares -= amountInShares;
+
+        i_myUSD.burnFrom(msg.sender, amount);
+
+        emit DebtSharesBurned(msg.sender, amount, amountInShares);
+    }
 
     function withdrawCollateral(uint256 amount) external {}
 
