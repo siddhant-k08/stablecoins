@@ -134,7 +134,7 @@ contract MyUSDEngine is Ownable {
     }
 
     function mintMyUSD(uint256 mintAmount) public {
-        if(mintAmont == 0) revert Engine__InvalidAmount();
+        if(mintAmount == 0) revert Engine__InvalidAmount();
 
         uint256 shares = _getMyUSDToShares(mintAmount);
         s_userDebtShares[msg.sender] += shares;
@@ -147,7 +147,11 @@ contract MyUSDEngine is Ownable {
     }
 
     // Checkpoint 5: Accruing Interest & Managing Borrow Rates
-    function setBorrowRate(uint256 newRate) external onlyRateController {}
+    function setBorrowRate(uint256 newRate) external onlyRateController {
+        _accrueInterest();
+        borrowRate = newRate;
+        emit BorrowRateUpdated(newRate);
+    }
 
     // Checkpoint 6: Repaying Debt & Withdrawing Collateral
     function repayUpTo(uint256 amount) public {}
