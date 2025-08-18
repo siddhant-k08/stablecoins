@@ -106,7 +106,10 @@ contract MyUSDEngine is Ownable {
         lastUpdateTime = block.timestamp;
     }
 
-    function _getMyUSDToShares(uint256 amount) internal view returns (uint256) {}
+    function _getMyUSDToShares(uint256 amount) internal view returns (uint256) {
+        uint256 currentExchangeRate = _getCurrentExchangeRate();
+        return (amount * PRECISION) / currentExchangeRate;
+    }
 
     // Checkpoint 4: Minting MyUSD & Position Health
     function getCurrentDebtValue(address user) public view returns (uint256) {}
