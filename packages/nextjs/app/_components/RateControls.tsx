@@ -13,7 +13,6 @@ interface RateInputProps {
   newValue: string;
   onNewValueChange: (value: string) => void;
   label: string;
-  alignRight?: boolean;
 }
 
 const RateInput: React.FC<RateInputProps> = ({
@@ -25,41 +24,45 @@ const RateInput: React.FC<RateInputProps> = ({
   newValue,
   onNewValueChange,
   label,
-  alignRight = false,
 }) => {
   const formattedValue = Number(value ?? 0n) / 100;
 
   return (
-    <div className="flex justify-end items-center w-full h-10">
-      {alignRight && <div className="w-0 lg:w-1/5"></div>}
-      <span className="w-1/5 label-text text-base whitespace-nowrap">{label}</span>
-
-      <div className="ml-2 w-3/5">
-        {isEditing ? (
-          <IntegerInput value={newValue} onChange={onNewValueChange} placeholder="Rate" disableMultiplyBy1e18 />
-        ) : (
-          <span className="flex px-2 justify-center font-medium">{formattedValue.toFixed(2)}%</span>
+    <div className="bg-base-200 rounded-lg p-4">
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-sm font-medium text-base-content/70">{label}</span>
+        {!isEditing && (
+          <button className="btn btn-ghost btn-xs" onClick={onEdit} aria-label="Edit rate">
+            <PencilIcon className="h-3 w-3" />
+          </button>
         )}
       </div>
-      <div className="flex mx-2 w-1/5 gap-1">
+
+      <div className="flex items-center gap-3">
         {isEditing ? (
           <>
-            <label className="btn btn-sm btn-circle" onClick={() => onSave(newValue)}>
-              <CheckIcon className="h-3 w-3" />
-            </label>
-            <label className="btn btn-sm btn-circle" onClick={onCancel}>
-              <XMarkIcon className="h-3 w-3" />
-            </label>
+            <div className="flex-1">
+              <IntegerInput value={newValue} onChange={onNewValueChange} placeholder="0.00" disableMultiplyBy1e18 />
+            </div>
+            <div className="flex gap-1">
+              <button
+                className="btn btn-success btn-sm btn-circle"
+                onClick={() => onSave(newValue)}
+                aria-label="Save rate"
+              >
+                <CheckIcon className="h-3 w-3" />
+              </button>
+              <button className="btn btn-error btn-sm btn-circle" onClick={onCancel} aria-label="Cancel edit">
+                <XMarkIcon className="h-3 w-3" />
+              </button>
+            </div>
           </>
         ) : (
-          <div className="flex w-full items-center">
-            <button className="btn btn-sm" onClick={onEdit} aria-label="Edit rate">
-              <PencilIcon className="h-3 w-3" /> Edit
-            </button>
+          <div className="flex items-center gap-2">
+            <span className="text-2xl font-bold text-base-content">{formattedValue.toFixed(2)}%</span>
           </div>
         )}
       </div>
-      {!alignRight && <div className="lg:w-1/5"></div>}
     </div>
   );
 };
@@ -115,45 +118,44 @@ const RateControls: React.FC = () => {
   );
 
   return (
-    <div className="card bg-base-100 w-full shadow-xl indicator">
-      <TooltipInfo top={3} right={3} infoText="Set the borrow rate and savings rate for the engine in %" />
-
-      <div className="card-body p-5">
-        <h2 className="card-title my-0">Rate Controls</h2>
-
-        <div className="flex flex-col lg:flex-row justify-between">
-          <div className="flex w-full lg:w-1/2 items-center gap-2">
-            <RateInput
-              label="Borrow Rate"
-              value={borrowRate}
-              isEditing={isEditingBR}
-              onEdit={() => setIsEditingBR(true)}
-              onCancel={() => {
-                setIsEditingBR(false);
-                setNewBorrowRate("");
-              }}
-              onSave={handleSaveBorrowRate}
-              newValue={newBorrowRate}
-              onNewValueChange={setNewBorrowRate}
-            />
+    <div className="card bg-base-100 shadow-xl border border-base-300">
+      <div className="card-body p-6">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h3 className="text-xl font-bold text-base-content mb-1">Interest Rate Controls</h3>
+            <p className="text-sm text-base-content/70">Manage borrow and savings rates to maintain price stability</p>
           </div>
+          <TooltipInfo top={0} right={0} infoText="Set the borrow rate and savings rate for the engine in %" />
+        </div>
 
-          <div className="flex w-full lg:w-1/2 items-center gap-2">
-            <RateInput
-              label="Savings Rate"
-              value={savingsRate}
-              isEditing={isEditingSR}
-              onEdit={() => setIsEditingSR(true)}
-              onCancel={() => {
-                setIsEditingSR(false);
-                setNewSavingsRate("");
-              }}
-              onSave={handleSaveSavingsRate}
-              newValue={newSavingsRate}
-              onNewValueChange={setNewSavingsRate}
-              alignRight={true}
-            />
-          </div>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <RateInput
+            label="Borrow Rate"
+            value={borrowRate}
+            isEditing={isEditingBR}
+            onEdit={() => setIsEditingBR(true)}
+            onCancel={() => {
+              setIsEditingBR(false);
+              setNewBorrowRate("");
+            }}
+            onSave={handleSaveBorrowRate}
+            newValue={newBorrowRate}
+            onNewValueChange={setNewBorrowRate}
+          />
+
+          <RateInput
+            label="Savings Rate"
+            value={savingsRate}
+            isEditing={isEditingSR}
+            onEdit={() => setIsEditingSR(true)}
+            onCancel={() => {
+              setIsEditingSR(false);
+              setNewSavingsRate("");
+            }}
+            onSave={handleSaveSavingsRate}
+            newValue={newSavingsRate}
+            onNewValueChange={setNewSavingsRate}
+          />
         </div>
       </div>
     </div>

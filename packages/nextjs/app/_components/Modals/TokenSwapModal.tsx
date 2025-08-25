@@ -105,73 +105,100 @@ export const TokenSwapModal = ({ tokenBalance, connectedAddress, ETHprice, modal
     <div>
       <input type="checkbox" id={`${modalId}`} className="modal-toggle" />
       <label htmlFor={`${modalId}`} className="modal cursor-pointer">
-        <label className="modal-box relative">
+        <label className="modal-box relative max-w-md">
           {/* dummy input to capture event onclick on modal box */}
           <input className="h-0 w-0 absolute top-0 left-0" />
-          <h3 className="text-xl font-bold mb-3">Simple Swap</h3>
-          <div className="absolute top-3 right-3 flex items-center space-x-2">
-            <TooltipInfo top={0} right={0} infoText={`Here you can swap ${tokenName} for ETH and vice versa`} />
-            <label htmlFor={`${modalId}`} className="btn btn-ghost btn-sm btn-circle">
-              ✕
-            </label>
+
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-xl font-bold text-base-content">Token Swap</h3>
+            <div className="flex items-center gap-2">
+              <TooltipInfo top={0} right={0} infoText={`Here you can swap ${tokenName} for ETH and vice versa`} />
+              <label htmlFor={`${modalId}`} className="btn btn-ghost btn-sm btn-circle">
+                ✕
+              </label>
+            </div>
           </div>
-          <div className="space-y-3">
-            <div className="flex space-x-4">
-              <div className="flex flex-col">
-                <span className="text-sm font-bold pl-3">Available:</span>
-                <div className="flex">
-                  <span className="text-sm pl-3">
-                    {tokenBalance} {tokenName}
-                  </span>
-                  <Balance address={connectedAddress as Address} className="min-h-0 h-auto" />
-                </div>
+
+          {/* Available Balances */}
+          <div className="bg-base-200 rounded-lg p-4 mb-6">
+            <h4 className="text-sm font-semibold text-base-content/70 mb-2">Available Balances</h4>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <span className="text-xs text-base-content/50">MyUSD</span>
+                <p className="font-medium">
+                  {tokenBalance} {tokenName}
+                </p>
+              </div>
+              <div>
+                <span className="text-xs text-base-content/50">ETH</span>
+                <Balance address={connectedAddress as Address} className="font-medium" />
               </div>
             </div>
-            <div className="flex flex-col space-y-2">
-              <div className="flex full-width flex-row">
-                <div className="basis-10/12">
-                  <IntegerInput
-                    value={sellValue}
-                    onChange={newValue => {
-                      handleChangeInput(true, newValue);
-                    }}
-                    placeholder={`Sell ${sellToken}`}
-                    disableMultiplyBy1e18
-                  />
-                </div>
-                <span className="basis-2/12 flex justify-center items-center text-md">
-                  {sellToken === "MyUSD" ? "MyUSD" : "ETH"}
-                </span>
+          </div>
+
+          {/* Swap Interface */}
+          <div className="space-y-4">
+            {/* Sell Input */}
+            <div className="bg-base-200 rounded-lg p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-base-content/70">You Pay</span>
+                <span className="text-sm font-medium text-base-content">{sellToken === "MyUSD" ? "MyUSD" : "ETH"}</span>
               </div>
-              <div className="flex justify-center">
-                <button className="btn btn-circle btn-sm" onClick={handleChangeSellToken}>
-                  <ArrowDownIcon className="h-4 w-4 my-0" />
-                </button>
-              </div>
-              <div className="flex full-width flex-row">
-                <div className="basis-10/12">
-                  <IntegerInput
-                    value={buyValue}
-                    onChange={newValue => {
-                      handleChangeInput(false, newValue);
-                    }}
-                    placeholder={`Buy ${sellToken === "MyUSD" ? "ETH" : "MyUSD"}`}
-                    disableMultiplyBy1e18
-                  />
-                </div>
-                <span className="basis-2/12 flex justify-center items-center text-md">
-                  {sellToken === "MyUSD" ? "ETH" : "MyUSD"}
-                </span>
-              </div>
-              <button className="h-10 btn btn-primary btn-sm px-2 rounded-full" onClick={handleSwap} disabled={loading}>
-                {!loading ? (
-                  <ArrowsRightLeftIcon className="h-6 w-6" />
-                ) : (
-                  <span className="loading loading-spinner loading-sm"></span>
-                )}
-                <span>Swap</span>
+              <IntegerInput
+                value={sellValue}
+                onChange={newValue => {
+                  handleChangeInput(true, newValue);
+                }}
+                placeholder="0.00"
+                disableMultiplyBy1e18
+              />
+            </div>
+
+            {/* Swap Direction Button */}
+            <div className="flex justify-center">
+              <button
+                className="btn btn-circle btn-sm btn-outline"
+                onClick={handleChangeSellToken}
+                aria-label="Switch swap direction"
+              >
+                <ArrowDownIcon className="h-4 w-4" />
               </button>
             </div>
+
+            {/* Buy Input */}
+            <div className="bg-base-200 rounded-lg p-4">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-sm font-medium text-base-content/70">You Receive</span>
+                <span className="text-sm font-medium text-base-content">{sellToken === "MyUSD" ? "ETH" : "MyUSD"}</span>
+              </div>
+              <IntegerInput
+                value={buyValue}
+                onChange={newValue => {
+                  handleChangeInput(false, newValue);
+                }}
+                placeholder="0.00"
+                disableMultiplyBy1e18
+              />
+            </div>
+
+            {/* Swap Button */}
+            <button
+              className="btn btn-primary w-full btn-lg"
+              onClick={handleSwap}
+              disabled={loading || !sellValue || !buyValue}
+            >
+              {!loading ? (
+                <>
+                  <ArrowsRightLeftIcon className="h-5 w-5 mr-2" />
+                  Swap Tokens
+                </>
+              ) : (
+                <>
+                  <span className="loading loading-spinner loading-sm mr-2"></span>
+                  Swapping...
+                </>
+              )}
+            </button>
           </div>
         </label>
       </label>

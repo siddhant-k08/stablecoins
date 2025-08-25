@@ -85,40 +85,40 @@ const SideButtons: React.FC = () => {
   }, [hoveredButton]);
 
   return (
-    <div
-      className="absolute top-[120px] right-0 bg-base-100 w-fit border-base-300 border shadow-md rounded-xl"
-      onMouseEnter={handleContainerEnter}
-      onMouseLeave={handleContainerLeave}
-    >
-      <div className="relative">
-        <div className="p-4 flex flex-col items-center gap-2">
+    <div className="card bg-base-100 shadow-lg border border-base-300">
+      <div className="card-body p-4">
+        <div className="flex items-center justify-between mb-4">
+          <h4 className="font-semibold text-base-content">Quick Actions</h4>
+        </div>
+
+        <div className="grid grid-cols-3 gap-3">
           {BUTTONS.map(config => (
-            <SideButton
+            <button
               key={config.id}
-              config={config}
-              isHovered={hoveredButton === config.id}
-              onHover={handleButtonHover}
-            />
+              className={`btn btn-outline btn-sm flex-col h-auto py-3 px-2 transition-all duration-200 ${
+                hoveredButton === config.id ? "btn-primary" : ""
+              }`}
+              onMouseEnter={() => handleButtonHover(config.id)}
+              onMouseLeave={handleContainerLeave}
+            >
+              <config.icon className="h-5 w-5 mb-1" />
+              <span className="text-xs">{config.title}</span>
+            </button>
           ))}
         </div>
 
-        {/* Invisible bridge to cover the gap */}
+        {/* Hover Windows */}
         {hoveredButton && (
           <div
-            className="absolute top-1/2 -translate-y-1/2 right-full w-4 h-full pointer-events-auto"
+            className="absolute top-full left-0 right-0 mt-2 z-50"
             onMouseEnter={handleContainerEnter}
             onMouseLeave={handleContainerLeave}
-          />
+          >
+            <div className="card bg-base-100 shadow-xl border border-base-300">
+              <div className="card-body p-4">{renderModalContent()}</div>
+            </div>
+          </div>
         )}
-
-        {/* Hover Windows */}
-        <div
-          className={`absolute top-1/2 -translate-y-1/2 right-full mr-4 transition-all duration-300 z-20 ease-in-out ${hoveredButton ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4 pointer-events-none"}`}
-          onMouseEnter={handleContainerEnter}
-          onMouseLeave={handleContainerLeave}
-        >
-          {renderModalContent()}
-        </div>
       </div>
     </div>
   );

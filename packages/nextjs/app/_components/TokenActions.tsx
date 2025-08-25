@@ -37,40 +37,62 @@ const TokenActions = () => {
   const { showAnimation } = useAnimationConfig(stablecoinBalance);
 
   return (
-    <div className="absolute mt-10 right-0 bg-base-100 w-fit border-base-300 border shadow-md rounded-xl z-10">
-      <div className="w-[150px] py-5 flex flex-col items-center gap-1 indicator">
-        <TooltipInfo top={3} right={3} infoText={`Here you can send ${tokenName} to any address or swap it`} />
-        <div className="flex flex-col items-center gap-1">
-          <span className="text-sm font-bold">{tokenName} Wallet</span>
-          <span className="flex text-sm">
-            <span
-              className={`transition bg-transparent ${showAnimation ? "bg-warning rounded-xs animate-pulse-fast" : ""}`}
-            >
-              {tokenBalance}
-            </span>
-            &nbsp;
-            {tokenName}
-          </span>
-          <span className="flex items-center text-xs">
-            1 {tokenName} = &nbsp;
-            <span
-              className={`transition bg-transparent ${isNaN(myUSDPrice) ? "bg-gray-200 rounded animate-pulse" : ""}`}
-            >
-              {isNaN(myUSDPrice) ? "..." : `$${myUSDPrice.toFixed(5)}`}
-            </span>
-          </span>
+    <div className="card bg-base-100 shadow-lg border border-base-300">
+      <div className="card-body p-4">
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-2">
+            <TooltipInfo top={0} right={0} infoText={`Here you can send ${tokenName} to any address or swap it`} />
+            <h4 className="font-semibold text-base-content">{tokenName} Wallet</h4>
+          </div>
+        </div>
+
+        <div className="space-y-3">
+          <div className="bg-base-200 rounded-lg p-3">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-sm text-base-content/70">Balance</span>
+              <span className="text-xs text-base-content/50">{tokenName}</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className={`text-lg font-bold transition-all ${
+                  showAnimation ? "text-warning animate-pulse" : "text-base-content"
+                }`}
+              >
+                {tokenBalance}
+              </span>
+            </div>
+          </div>
+
+          <div className="bg-base-200 rounded-lg p-3">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-sm text-base-content/70">Current Price</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <span
+                className={`text-lg font-bold transition-all ${
+                  isNaN(myUSDPrice) ? "text-base-content/50 animate-pulse" : "text-base-content"
+                }`}
+              >
+                {isNaN(myUSDPrice) ? "Loading..." : `$${myUSDPrice.toFixed(5)}`}
+              </span>
+            </div>
+          </div>
+
           <div className="flex gap-2">
-            <label htmlFor={`${transferModalId}`} className="btn btn-primary btn-circle btn-xs">
-              <PaperAirplaneIcon className="h-3 w-3" />
+            <label htmlFor={`${transferModalId}`} className="btn btn-primary btn-sm flex-1">
+              <PaperAirplaneIcon className="h-4 w-4 mr-1" />
+              Send
             </label>
             {ConnectedChain?.id === hardhat.id && (
-              <label htmlFor={`${swapModalId}`} className="btn btn-primary btn-circle btn-xs">
-                <ArrowsRightLeftIcon className="h-3 w-3" />
+              <label htmlFor={`${swapModalId}`} className="btn btn-outline btn-sm flex-1">
+                <ArrowsRightLeftIcon className="h-4 w-4 mr-1" />
+                Swap
               </label>
             )}
           </div>
         </div>
       </div>
+
       <TokenTransferModal tokenBalance={tokenBalance} connectedAddress={address || ""} modalId={`${transferModalId}`} />
       <TokenSwapModal
         tokenBalance={tokenBalance}

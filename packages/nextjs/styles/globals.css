@@ -86,18 +86,138 @@
 
   p {
     margin: 1rem 0;
+    line-height: 1.6;
   }
 
   body {
     min-height: 100vh;
+    font-family: var(--font-space-grotesk), system-ui, sans-serif;
+    line-height: 1.6;
+    color: var(--color-base-content);
   }
 
   h1,
   h2,
   h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+  }
+
+  h2 {
+    font-size: 1.875rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
   h4 {
-    margin-bottom: 0.5rem;
-    line-height: 1;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+
+  /* Custom card styles */
+  .card {
+    border-radius: var(--radius-box);
+    box-shadow:
+      0 1px 3px 0 rgb(0 0 0 / 0.1),
+      0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition: box-shadow 0.2s ease-in-out;
+  }
+
+  .card:hover {
+    box-shadow:
+      0 4px 6px -1px rgb(0 0 0 / 0.1),
+      0 2px 4px -2px rgb(0 0 0 / 0.1);
+  }
+
+  /* Custom button styles */
+  .btn {
+    font-weight: 500;
+    transition: all 0.2s ease-in-out;
+    border-radius: var(--radius-field);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  /* Custom input styles */
+  .input {
+    border-radius: var(--radius-field);
+    transition: border-color 0.2s ease-in-out;
+  }
+
+  .input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgb(59 130 246 / 0.1);
+  }
+
+  /* Modal styles */
+  .modal-box {
+    border-radius: var(--radius-box);
+    box-shadow:
+      0 20px 25px -5px rgb(0 0 0 / 0.1),
+      0 10px 10px -5px rgb(0 0 0 / 0.04);
+  }
+
+  /* Table styles */
+  .table {
+    border-radius: var(--radius-box);
+    overflow: hidden;
+  }
+
+  .table th {
+    background-color: var(--color-base-200);
+    font-weight: 600;
+    color: var(--color-base-content);
+  }
+
+  .table td {
+    border-bottom: 1px solid var(--color-base-300);
+  }
+
+  /* Badge styles */
+  .badge {
+    font-weight: 500;
+    border-radius: var(--radius-field);
+  }
+
+  /* Tooltip styles */
+  .tooltip {
+    border-radius: var(--radius-field);
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -2px rgb(0 0 0 / 0.05);
+  }
+
+  /* Loading states */
+  .loading {
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  /* Success/Error states */
+  .success {
+    border-color: var(--color-success);
+    background-color: rgb(16 185 129 / 0.1);
+  }
+
+  .error {
+    border-color: var(--color-error);
+    background-color: rgb(239 68 68 / 0.1);
   }
 }
 
@@ -127,26 +247,26 @@
 @plugin "daisyui/theme" {
   name: "light";
 
-  --color-primary: #c8f5ff;
-  --color-primary-content: #026262;
-  --color-secondary: #89d7e9;
-  --color-secondary-content: #088484;
-  --color-accent: #026262;
-  --color-accent-content: #e9fbff;
-  --color-neutral: #088484;
-  --color-neutral-content: #f0fcff;
-  --color-base-100: #f0fcff;
-  --color-base-200: #e1faff;
-  --color-base-300: #c8f5ff;
-  --color-base-content: #088484;
-  --color-info: #026262;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-primary: #3b82f6;
+  --color-primary-content: #ffffff;
+  --color-secondary: #64748b;
+  --color-secondary-content: #ffffff;
+  --color-accent: #1e40af;
+  --color-accent-content: #ffffff;
+  --color-neutral: #475569;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #ffffff;
+  --color-base-200: #f8fafc;
+  --color-base-300: #e2e8f0;
+  --color-base-content: #1e293b;
+  --color-info: #3b82f6;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 
   /* radius / button rounding */
-  --radius-field: 9999rem;
-  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
 
   /* tooltip tail width */
   --tt-tailw: 6px;
@@ -156,25 +276,25 @@
 @plugin "daisyui/theme" {
   name: "dark";
 
-  --color-primary: #026262;
-  --color-primary-content: #c8f5ff;
-  --color-secondary: #107575;
-  --color-secondary-content: #e9fbff;
-  --color-accent: #c8f5ff;
-  --color-accent-content: #088484;
-  --color-neutral: #e9fbff;
-  --color-neutral-content: #11acac;
-  --color-base-100: #11acac;
-  --color-base-200: #088484;
-  --color-base-300: #026262;
-  --color-base-content: #e9fbff;
-  --color-info: #c8f5ff;
-  --color-success: #34eeb6;
-  --color-warning: #ffcf72;
-  --color-error: #ff8863;
+  --color-primary: #60a5fa;
+  --color-primary-content: #ffffff;
+  --color-secondary: #94a3b8;
+  --color-secondary-content: #ffffff;
+  --color-accent: #3b82f6;
+  --color-accent-content: #ffffff;
+  --color-neutral: #64748b;
+  --color-neutral-content: #ffffff;
+  --color-base-100: #1e293b;
+  --color-base-200: #334155;
+  --color-base-300: #475569;
+  --color-base-content: #f1f5f9;
+  --color-info: #60a5fa;
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-error: #f87171;
 
-  --radius-field: 9999rem;
-  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
 
   --tt-tailw: 6px;
   --tt-bg: var(--color-primary); /* if you need a tooltip bg override */

@@ -1,5 +1,6 @@
 "use client";
 
+import ErrorBoundary from "../_components/ErrorBoundary";
 import PriceGraph from "../_components/PriceGraph";
 import RateControls from "../_components/RateControls";
 import SideButtons from "../_components/SideButtons";
@@ -11,30 +12,45 @@ import type { NextPage } from "next";
 
 const Dashboard: NextPage = () => {
   return (
-    <>
-      <div className="flex items-center flex-col flex-grow pt-10 pb-16">
-        <div className="px-5 w-full">
-          <div className="relative flex justify-center items-center mb-8">
-            <h1 className="text-2xl">Dashboard</h1>
-            <TokenActions />
-            <SideButtons />
+    <ErrorBoundary>
+      <div className="min-h-screen bg-base-200">
+        <div className="max-w-7xl mx-auto px-4 lg:px-8 py-8">
+          {/* Header Section */}
+          <div className="mb-8">
+            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div>
+                <h1 className="text-3xl font-bold text-base-content mb-2">MyUSD Dashboard</h1>
+                <p className="text-base-content/70">Monitor your stablecoin positions and market dynamics</p>
+              </div>
+              <div className="flex items-center gap-4">
+                <TokenActions />
+                <SideButtons />
+              </div>
+            </div>
           </div>
-          <div className="flex w-full max-w-7xl px-[150px] mx-auto flex-col gap-8">
+
+          {/* Rate Controls Section */}
+          <div className="mb-8">
             <RateControls />
-            <div className="flex flex-col lg:flex-row w-full gap-8 justify-center">
-              <div className="flex flex-col gap-8 w-full lg:w-3/5">
-                <PriceGraph />
-                <UserPositionsTable />
-              </div>
-              <div className="flex flex-col gap-8 w-full lg:w-2/5">
-                <SupplyGraph />
-                <StakersStable />
-              </div>
+          </div>
+
+          {/* Main Content Grid */}
+          <div className="grid grid-cols-1 xl:grid-cols-3 gap-8">
+            {/* Left Column - Main Charts and Data */}
+            <div className="xl:col-span-2 space-y-8">
+              <PriceGraph />
+              <UserPositionsTable />
+            </div>
+
+            {/* Right Column - Sidebar */}
+            <div className="space-y-8">
+              <SupplyGraph />
+              <StakersStable />
             </div>
           </div>
         </div>
       </div>
-    </>
+    </ErrorBoundary>
   );
 };
 
